@@ -1,0 +1,40 @@
+﻿<Window x:Class="PanelSwitcherDemo.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:PanelSwitcherDemo"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        
+        <local:PanelSwitcher x:Name="Switcher" Grid.Row="0" TransitionDuration="400">
+            <Grid Background="#FF6B6B">
+                <TextBlock Text="页面 1" FontSize="48" Foreground="White"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Grid>
+            <Grid Background="#4ECDC4">
+                <TextBlock Text="页面 2" FontSize="48" Foreground="White"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Grid>
+            <Grid Background="#556270">
+                <TextBlock Text="页面 3" FontSize="48" Foreground="White"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Grid>
+        </local:PanelSwitcher>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal"
+                    HorizontalAlignment="Center" Margin="0,16,0,0">
+            <Button Content="← 上一页" Width="100" Height="36" Margin="4"
+                    Click="Prev_Click"/>
+            <Button Content="下一页 →" Width="100" Height="36" Margin="4"
+                    Click="Next_Click"/>
+            <Button Content="选中页 →" Width="100" Height="36" Margin="4"
+                    Click="Select_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
